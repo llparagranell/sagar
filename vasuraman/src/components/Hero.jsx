@@ -1,9 +1,9 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, ChevronDown, ChevronUp, Menu } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import Button from './Button.jsx'
-import Container from './Container.jsx'
+﻿import { AnimatePresence, motion } from "framer-motion"
+import { ArrowUpRight, ChevronDown, ChevronUp, Menu } from "lucide-react"
+import { useEffect, useMemo, useState } from "react"
+import { Link } from "react-router-dom"
+import Button from "./Button.jsx"
+import Container from "./Container.jsx"
 
 const SLIDE_MS = 6500
 
@@ -11,37 +11,56 @@ export default function Hero() {
   const slides = useMemo(
     () => [
       {
-        image: 'https://source.unsplash.com/1600x1200/?tshirt,streetwear&sig=31',
-        kicker: 'New drop',
-        heading: 'Unique\nT-shirts\nwith prints',
+        image: null,
+        kicker: "New drop",
+        heading: "Unique\nT-shirts\nwith prints",
         subtext:
-          'We love simple, interesting design and premium finishing — elevated tees made for repeat wear.',
-        chips: ['Pattern', 'Graphic', 'Text', 'Oversized'],
+          "We love simple, interesting design and premium finishing — elevated tees made for repeat wear.",
+        chips: ["Pattern", "Graphic", "Text", "Oversized"],
+        theme: {
+          bg: "#F6F3EE",
+          pill: "rgba(11,11,14,0.06)",
+          accent: "#BDE6A3",
+        },
       },
       {
-        image: 'https://source.unsplash.com/1600x1200/?tshirt,minimal,model&sig=32',
-        kicker: 'Trending',
-        heading: 'Oversized\nmade\npremium',
+        image: null,
+        kicker: "Trending",
+        heading: "Oversized\nmade\npremium",
         subtext:
-          'Relaxed proportions with clean lines — designed to drape right and stay in rotation.',
-        chips: ['Oversized', 'Heavyweight', 'Neutrals', 'Best fit'],
+          "Relaxed proportions with clean lines — designed to drape right and stay in rotation.",
+        chips: ["Oversized", "Heavyweight", "Neutrals", "Best fit"],
+        theme: {
+          bg: "#EEF4FF",
+          pill: "rgba(11,11,14,0.06)",
+          accent: "#F97316",
+        },
       },
       {
-        image:
-          'https://plus.unsplash.com/premium_photo',
-        kicker: 'Best sellers',
-        heading: 'Polos,\nreimagined',
+        image: null,
+        kicker: "Best sellers",
+        heading: "Polos,\nreimagined",
         subtext:
-          'A minimal collar. Premium finishing. A sharper everyday — without loud branding.',
-        chips: ['Polo', 'Textured', 'Minimal', 'Smart'],
+          "A minimal collar. Premium finishing. A sharper everyday — without loud branding.",
+        chips: ["Polo", "Textured", "Minimal", "Smart"],
+        theme: {
+          bg: "#F3F4F6",
+          pill: "rgba(11,11,14,0.06)",
+          accent: "#0A66C2",
+        },
       },
       {
-        image: 'https://source.unsplash.com/1600x1200/?long-sleeve,tshirt,fashion&sig=34',
-        kicker: 'Quiet luxury',
-        heading: 'Full sleeves,\nclean finish',
+        image: null,
+        kicker: "Quiet luxury",
+        heading: "Full sleeves,\nclean finish",
         subtext:
-          'Layer-ready essentials in neutrals — built for comfort, structure, and repeat wear.',
-        chips: ['Full sleeves', 'Rib', 'Layering', 'Daily'],
+          "Layer-ready essentials in neutrals — built for comfort, structure, and repeat wear.",
+        chips: ["Full sleeves", "Rib", "Layering", "Daily"],
+        theme: {
+          bg: "#F7F3EA",
+          pill: "rgba(11,11,14,0.06)",
+          accent: "#111827",
+        },
       },
     ],
     [],
@@ -57,12 +76,14 @@ export default function Hero() {
   }, [slides.length])
 
   const slide = slides[index]
+  const theme = slide.theme ?? {
+    bg: "#F7F3EA",
+    pill: "rgba(11,11,14,0.06)",
+    accent: "#F97316",
+  }
 
   function go(next) {
-    setIndex((i) => {
-      const n = (i + next + slides.length) % slides.length
-      return n
-    })
+    setIndex((i) => (i + next + slides.length) % slides.length)
   }
 
   return (
@@ -72,12 +93,13 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-[2.5rem] bg-[#58584f] shadow-card ring-1 ring-black/10"
+          className="relative overflow-hidden rounded-[2.5rem] shadow-card ring-1 ring-black/10"
+          style={{ background: theme.bg }}
         >
           <div className="relative grid min-h-[560px] grid-cols-1 md:grid-cols-[1.1fr_0.9fr]">
             <AnimatePresence mode="wait">
               <motion.div
-                key={slide.image}
+                key={index}
                 className="relative md:col-span-1"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -91,60 +113,74 @@ export default function Hero() {
                   if (info.offset.x > 80 || info.velocity.x > 600) go(-1)
                 }}
               >
-                <img
-                  src={slide.image}
-                  alt={slide.heading}
-                  className="h-[320px] w-full object-cover md:h-full"
-                  loading="eager"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-transparent" />
+                <div className="relative h-[320px] w-full md:h-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-black/5 via-transparent to-black/10" />
+                  <div className="absolute inset-0 opacity-[0.08] [background-image:radial-gradient(#0b0b0e_1px,transparent_1px)] [background-size:16px_16px]" />
+                  <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/20 to-transparent" />
+                  <div className="absolute left-6 top-6 rounded-2xl bg-white/70 px-4 py-2 text-[11px] font-semibold tracking-[0.26em] uppercase text-black/55 ring-1 ring-black/10 backdrop-blur">
+                    Image coming soon
+                  </div>
+                </div>
               </motion.div>
             </AnimatePresence>
 
             <div className="relative flex flex-col justify-center px-6 py-10 md:px-10">
-              <p className="text-xs font-semibold tracking-[0.32em] uppercase text-white/70">
-                {slide.kicker}
-              </p>
-              <h1 className="mt-4 whitespace-pre-line font-heading text-5xl font-semibold leading-[0.95] tracking-tight text-white sm:text-6xl">
-                {slide.heading}
-              </h1>
-              <Button
-                as={Link}
-                to="/shop"
-                className="mt-7 w-fit bg-[#BDE6A3] text-black shadow-soft hover:bg-[#aee094]"
-              >
-                Explore More <ArrowUpRight className="h-4 w-4" />
-              </Button>
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">
-                {slide.subtext}
-              </p>
+              <div
+                className="pointer-events-none absolute inset-0 hidden md:block"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.58) 55%, rgba(255,255,255,0.38) 100%)",
+                }}
+                aria-hidden="true"
+              />
 
-              <div className="mt-8 flex flex-wrap gap-2">
-                {(slide.chips ?? []).map((c) => (
-                  <span
-                    key={c}
-                    className="rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-white/80 ring-1 ring-white/15 backdrop-blur"
-                  >
-                    {c}
-                  </span>
-                ))}
-              </div>
+              <div className="relative">
+                <p className="text-xs font-semibold tracking-[0.32em] uppercase text-black/55">
+                  {slide.kicker}
+                </p>
+                <h1 className="mt-4 whitespace-pre-line font-heading text-5xl font-semibold leading-[0.95] tracking-tight text-ink sm:text-6xl">
+                  {slide.heading}
+                </h1>
+                <Button
+                  as={Link}
+                  to="/shop"
+                  className="mt-7 w-fit text-black shadow-soft"
+                  style={{ background: theme.accent }}
+                >
+                  Explore More <ArrowUpRight className="h-4 w-4" />
+                </Button>
+                <p className="mt-6 max-w-md text-sm leading-relaxed text-black/60">
+                  {slide.subtext}
+                </p>
 
-              <div className="mt-10 hidden h-px w-full bg-white/10 md:block" />
-              <div className="mt-6 hidden items-center gap-2 md:flex">
-                {slides.map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setIndex(i)}
-                    className={`h-1.5 rounded-full transition ${
-                      i === index
-                        ? 'w-12 bg-white/80'
-                        : 'w-6 bg-white/25 hover:bg-white/40'
-                    }`}
-                    aria-label={`Go to slide ${i + 1}`}
-                  />
-                ))}
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {(slide.chips ?? []).map((c) => (
+                    <span
+                      key={c}
+                      className="rounded-full px-4 py-2 text-xs font-medium text-black/65 ring-1 ring-black/10"
+                      style={{ background: theme.pill }}
+                    >
+                      {c}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-10 hidden h-px w-full bg-black/10 md:block" />
+                <div className="mt-6 hidden items-center gap-2 md:flex">
+                  {slides.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setIndex(i)}
+                      className={`h-1.5 rounded-full transition ${
+                        i === index
+                          ? "w-12 bg-black/50"
+                          : "w-6 bg-black/15 hover:bg-black/25"
+                      }`}
+                      aria-label={`Go to slide ${i + 1}`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -152,20 +188,20 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={() => go(-1)}
-                className="grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-white/15 hover:ring-white/30"
+                className="grid h-11 w-11 place-items-center rounded-2xl bg-white/60 text-ink ring-1 ring-black/10 backdrop-blur transition hover:bg-white/80 hover:ring-black/20"
                 aria-label="Previous slide"
               >
                 <ChevronUp className="h-5 w-5" />
               </button>
               <div className="flex flex-col items-center gap-2">
-                <span className="h-10 w-px bg-white/25" />
-                <Menu className="h-5 w-5 text-white/55" />
-                <span className="h-10 w-px bg-white/25" />
+                <span className="h-10 w-px bg-black/15" />
+                <Menu className="h-5 w-5 text-black/40" />
+                <span className="h-10 w-px bg-black/15" />
               </div>
               <button
                 type="button"
                 onClick={() => go(1)}
-                className="grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-white/15 hover:ring-white/30"
+                className="grid h-11 w-11 place-items-center rounded-2xl bg-white/60 text-ink ring-1 ring-black/10 backdrop-blur transition hover:bg-white/80 hover:ring-black/20"
                 aria-label="Next slide"
               >
                 <ChevronDown className="h-5 w-5" />
