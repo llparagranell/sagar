@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Container from './Container.jsx'
 import Logo from './Logo.jsx'
@@ -19,7 +20,7 @@ function SocialIcon({ label, children }) {
       href="#"
       onClick={(e) => e.preventDefault()}
       aria-label={label}
-      className="grid h-10 w-10 place-items-center rounded-2xl bg-white ring-1 ring-black/10 transition hover:-translate-y-0.5 hover:ring-black/20"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:ring-black/20"
     >
       {children}
     </a>
@@ -40,33 +41,30 @@ function Icon({ path }) {
 }
 
 export default function Footer() {
+  const [email, setEmail] = useState('')
+
+  function onSubscribe(e) {
+    e.preventDefault()
+    const value = email.trim()
+    if (!value || !value.includes('@')) {
+      alert('Please enter a valid email address.')
+      return
+    }
+    alert(`Thanks for subscribing, ${value}!`)
+    setEmail('')
+  }
+
   return (
     <footer className="mt-16 border-t border-black/5 bg-bone/35">
-      <Container className="py-12">
-        <div className="grid gap-10 md:grid-cols-3 md:items-start">
-          <div>
+      <Container className="py-16">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr] lg:items-start">
+          <div className="space-y-6">
             <Logo />
-            <p className="mt-4 max-w-sm text-sm text-black/60">
+            <p className="max-w-sm text-sm leading-7 text-black/60">
               Elevated essentials crafted for modern wardrobes — minimal, refined,
-              and made to last.
+              and made to last with premium finishing and timeless comfort.
             </p>
-          </div>
-          <div className="grid gap-3">
-            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-black/45">
-              Links
-            </p>
-            <FooterLink to="/about">About</FooterLink>
-            <FooterLink to="/categories">Categories</FooterLink>
-            <FooterLink to="/shop">Shop</FooterLink>
-            <FooterLink to="/about">Contact</FooterLink>
-            <FooterLink to="/refund-policy">Refund Policy</FooterLink>
-            <FooterLink to="/about">Privacy</FooterLink>
-          </div>
-          <div className="md:justify-self-end">
-            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-black/45">
-              Social
-            </p>
-            <div className="mt-3 flex items-center gap-3">
+            <div className="flex items-center gap-3">
               <SocialIcon label="Instagram">
                 <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#E1306C]/10 text-[#E1306C]">
                   <Icon path="M16 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5Zm3 13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8ZM12 7a5 5 0 1 0 5 5a5 5 0 0 0-5-5Zm0 8a3 3 0 1 1 3-3a3 3 0 0 1-3 3Zm5.5-9.6a1.2 1.2 0 1 1-1.2 1.2a1.2 1.2 0 0 1 1.2-1.2Z" />
@@ -84,10 +82,55 @@ export default function Footer() {
               </SocialIcon>
             </div>
           </div>
+
+          <div className="grid gap-4">
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-black/45">
+              Explore
+            </p>
+            <div className="grid gap-2">
+              <FooterLink to="/about">About</FooterLink>
+              <FooterLink to="/categories">Categories</FooterLink>
+              <FooterLink to="/shop">Shop</FooterLink>
+              <FooterLink to="/help">Help</FooterLink>
+              <FooterLink to="/refund-policy">Refund Policy</FooterLink>
+              <FooterLink to="/about">Privacy</FooterLink>
+            </div>
+          </div>
+
+          <div className="md:justify-self-end">
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-black/45">
+              Newsletter
+            </p>
+            <p className="mt-3 max-w-xs text-sm leading-7 text-black/60">
+              Subscribe for product drops, offers, and styling inspiration.
+            </p>
+            <form
+              onSubmit={onSubscribe}
+              className="mt-5 flex flex-col gap-3 rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5"
+            >
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email address"
+                inputMode="email"
+                autoComplete="email"
+                className="h-12 w-full rounded-2xl border border-black/10 bg-transparent px-4 text-sm outline-none placeholder:text-black/40 focus:border-black/20 focus:ring-0"
+              />
+              <button
+                type="submit"
+                className="h-12 rounded-2xl bg-accent px-5 text-sm font-semibold text-white transition hover:bg-accent-600"
+              >
+                Subscribe
+              </button>
+            </form>
+            <p className="mt-3 max-w-xs text-[11px] text-black/45">
+              By subscribing, you agree to receive occasional promotional emails.
+            </p>
+          </div>
         </div>
-        <div className="mt-10 flex flex-col gap-2 border-t border-black/5 pt-6 text-xs text-black/45 sm:flex-row sm:items-center sm:justify-between">
+
+        <div className="mt-14 flex flex-col gap-2 border-t border-black/5 pt-6 text-xs text-black/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Vasuraman. All rights reserved.</p>
-          <p>Designed with a minimal luxury aesthetic.</p>
         </div>
       </Container>
     </footer>

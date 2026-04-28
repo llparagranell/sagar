@@ -4,14 +4,15 @@ import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import Button from "./Button.jsx"
 import Container from "./Container.jsx"
+import oversized from "../assets/img/oversized_slides.png"
 
-const SLIDE_MS = 6500
+const SLIDE_MS = 6500 
 
 export default function Hero() {
   const slides = useMemo(
     () => [
       {
-        image: null,
+        image: oversized,
         kicker: "New drop",
         heading: "Unique\nT-shirts\nwith prints",
         subtext:
@@ -118,7 +119,11 @@ export default function Hero() {
                   <div className="absolute inset-0 opacity-[0.08] [background-image:radial-gradient(#0b0b0e_1px,transparent_1px)] [background-size:16px_16px]" />
                   <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/20 to-transparent" />
                   <div className="absolute left-6 top-6 rounded-2xl bg-white/70 px-4 py-2 text-[11px] font-semibold tracking-[0.26em] uppercase text-black/55 ring-1 ring-black/10 backdrop-blur">
-                    Image coming soon
+                    {slide.image ? (
+                      <img src={slide.image} alt={slide.heading} className="h-full w-full object-cover" />
+                    ) : (
+                      "Image coming soon"
+                    )}
                   </div>
                 </div>
               </motion.div>

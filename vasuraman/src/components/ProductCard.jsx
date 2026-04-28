@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Heart, ShoppingBag } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { formatINR } from '../lib/format.js'
 import { useCartStore } from '../store/cartStore.js'
 import { useWishlistStore } from '../store/wishlistStore.js'
@@ -16,6 +17,11 @@ export default function ProductCard({ product }) {
       className="group rounded-2xl bg-white p-4 ring-1 ring-black/10 shadow-soft hover:shadow-card"
     >
       <div className="relative overflow-hidden rounded-2xl bg-bone/60">
+        <Link
+          to={`/product/${product.id}`}
+          className="absolute inset-0 z-10"
+          aria-label={`View ${product.name}`}
+        />
         <img
           src={product.image}
           alt={product.name}
@@ -27,7 +33,7 @@ export default function ProductCard({ product }) {
           type="button"
           onClick={() => toggleWish(product.id)}
           aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
-          className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-2xl bg-white/90 ring-1 ring-black/10 transition hover:bg-white"
+          className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-2xl bg-white/90 ring-1 ring-black/10 transition hover:bg-white"
         >
           <Heart
             className={`h-5 w-5 ${wished ? 'fill-[#E1306C] text-[#E1306C]' : 'text-black/60'}`}
@@ -36,10 +42,12 @@ export default function ProductCard({ product }) {
       </div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium">{product.name}</p>
-          <p className="mt-1 text-xs tracking-[0.2em] uppercase text-black/45">
-            {product.category}
-          </p>
+          <Link to={`/product/${product.id}`} className="block hover:text-accent">
+            <p className="truncate text-sm font-medium text-ink">{product.name}</p>
+            <p className="mt-1 text-xs tracking-[0.2em] uppercase text-black/45">
+              {product.category}
+            </p>
+          </Link>
         </div>
         <p className="shrink-0 text-sm font-semibold">{formatINR(product.price)}</p>
       </div>

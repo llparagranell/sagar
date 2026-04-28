@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import useLockBodyScroll from '../hooks/useLockBodyScroll.js'
 import { categories } from '../data/categories.js'
+import { useAccountDrawerStore } from '../store/accountDrawerStore.js'
 import { useCartStore } from '../store/cartStore.js'
 import { useWishlistStore } from '../store/wishlistStore.js'
+import AccountDrawer from './AccountDrawer.jsx'
 import Button from './Button.jsx'
 import CartDrawer from './CartDrawer.jsx'
 import Container from './Container.jsx'
@@ -122,8 +124,11 @@ export default function Navbar() {
   const cartOpen = useCartStore((s) => s.open)
   const closeCart = useCartStore((s) => s.closeCart)
   const wishlistCount = useWishlistStore((s) => s.count())
+  const accountOpen = useAccountDrawerStore((s) => s.open)
+  const openAccount = useAccountDrawerStore((s) => s.openAccount)
+  const closeAccount = useAccountDrawerStore((s) => s.closeAccount)
 
-  useLockBodyScroll(mobileOpen || cartOpen)
+  useLockBodyScroll(mobileOpen || cartOpen || accountOpen)
 
   function onSearchSubmit(e) {
     e.preventDefault()
@@ -202,13 +207,14 @@ export default function Navbar() {
                 </span>
               ) : null}
             </button>
-            <Link
-              to="/about"
+            <button
+              type="button"
+              onClick={openAccount}
               className="grid h-10 w-10 place-items-center rounded-2xl ring-1 ring-black/10 transition hover:ring-black/20"
-              aria-label="Profile"
+              aria-label="Open account"
             >
               <User className="h-5 w-5" />
-            </Link>
+            </button>
           </div>
         </Container>
       </header>
@@ -335,6 +341,7 @@ export default function Navbar() {
       </AnimatePresence>
 
       <CartDrawer open={cartOpen} onClose={closeCart} />
+      <AccountDrawer open={accountOpen} onClose={closeAccount} />
     </>
   )
 }
