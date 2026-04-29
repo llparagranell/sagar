@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
-import { categories } from '../data/categories.js'
+import { useCategoryStore } from '../store/categoryStore.js'
+import { productPlaceholder } from '../data/placeholders.js'
 import Container from './Container.jsx'
 import Reveal from './Reveal.jsx'
 import SectionHeading from './SectionHeading.jsx'
 
 export default function CategorySection() {
+  const categories = useCategoryStore(s => s.categories)
   return (
     <section className="pt-14">
       <Container>
@@ -14,19 +16,19 @@ export default function CategorySection() {
             {categories.map((c) => (
               <Link
                 key={c.id}
-                to={`/shop?category=${encodeURIComponent(c.id)}`}
+                to={`/shop?category=${encodeURIComponent(c.name)}`}
                 className="group relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/10 shadow-soft transition hover:shadow-card"
               >
                 <img
-                  src={c.image}
-                  alt={c.label}
+                  src={productPlaceholder({ label: String(c.name).toUpperCase(), tone: 'sand' })}
+                  alt={c.name}
                   className="h-40 w-full object-cover transition duration-500 group-hover:scale-[1.04]"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent" />
                 <div className="absolute bottom-3 left-3">
                   <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold tracking-[0.2em] uppercase text-ink ring-1 ring-black/10">
-                    {c.label}
+                    {c.name}
                   </span>
                 </div>
               </Link>

@@ -1,18 +1,28 @@
 import { Minus, Plus, Trash2 } from 'lucide-react'
-import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 import Container from '../components/Container.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { formatINR } from '../lib/format.js'
+import { useAuthStore } from '../store/authStore.js'
 import { useCartStore } from '../store/cartStore.js'
 
 export default function Cart() {
+  const navigate = useNavigate()
+  const user = useAuthStore((s) => s.user)
   const itemsById = useCartStore((s) => s.itemsById)
   const items = useMemo(() => Object.values(itemsById), [itemsById])
   const remove = useCartStore((s) => s.remove)
   const setQty = useCartStore((s) => s.setQty)
   const subtotal = useCartStore((s) => s.getSubtotal())
+  const handleCheckout = () => {
+    if (!user) {
+      navigate('/login')
+      return
+    }
+    navigate('/checkout')
+  }
 
   return (
     <section className="pt-10">
@@ -109,7 +119,7 @@ export default function Cart() {
                 </p>
                 <Button
                   className="mt-5 w-full"
-                  onClick={() => alert('Checkout flow not implemented.')}
+                  onClick={handleCheckout}
                 >
                   Checkout
                 </Button>

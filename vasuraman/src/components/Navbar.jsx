@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X, ShieldCheck } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import useLockBodyScroll from '../hooks/useLockBodyScroll.js'
-import { categories } from '../data/categories.js'
+import { useCategoryStore } from '../store/categoryStore.js'
 import { useAccountDrawerStore } from '../store/accountDrawerStore.js'
 import { useCartStore } from '../store/cartStore.js'
 import { useWishlistStore } from '../store/wishlistStore.js'
+import { useAuthStore } from '../store/authStore.js'
 import AccountDrawer from './AccountDrawer.jsx'
 import Button from './Button.jsx'
 import CartDrawer from './CartDrawer.jsx'
@@ -36,6 +37,7 @@ function NavItem({ to, label, onClick }) {
 }
 
 function CategoriesDropdown({ onNavigate }) {
+  const categories = useCategoryStore(s => s.categories)
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
 
@@ -93,7 +95,7 @@ function CategoriesDropdown({ onNavigate }) {
             {categories.map((c) => (
               <Link
                 key={c.id}
-                to={`/shop?category=${encodeURIComponent(c.id)}`}
+                to={`/shop?category=${encodeURIComponent(c.name)}`}
                 onClick={() => {
                   setOpen(false)
                   onNavigate?.()
@@ -101,7 +103,7 @@ function CategoriesDropdown({ onNavigate }) {
                 className="flex items-center justify-between rounded-2xl px-3 py-2 text-sm text-black/70 hover:bg-bone/60 hover:text-ink"
                 role="menuitem"
               >
-                <span>{c.label}</span>
+                <span>{c.name}</span>
                 <span className="text-[11px] tracking-[0.2em] uppercase text-black/35">
                   Shop
                 </span>
@@ -115,6 +117,7 @@ function CategoriesDropdown({ onNavigate }) {
 }
 
 export default function Navbar() {
+  const categories = useCategoryStore(s => s.categories)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [mobileCatsOpen, setMobileCatsOpen] = useState(false)
@@ -127,6 +130,7 @@ export default function Navbar() {
   const accountOpen = useAccountDrawerStore((s) => s.open)
   const openAccount = useAccountDrawerStore((s) => s.openAccount)
   const closeAccount = useAccountDrawerStore((s) => s.closeAccount)
+  const user = useAuthStore((s) => s.user)
 
   useLockBodyScroll(mobileOpen || cartOpen || accountOpen)
 
@@ -182,6 +186,15 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
+            {user && user.role === 'admin' && (
+              <Link
+                to="/admin"
+                className="grid h-10 w-10 place-items-center rounded-2xl bg-black text-white ring-1 ring-black/10 transition hover:bg-black/80"
+                aria-label="Admin Dashboard"
+              >
+                <ShieldCheck className="h-4 w-4" />
+              </Link>
+            )}
             <Link
               to="/wishlist"
               className="relative grid h-10 w-10 place-items-center rounded-2xl ring-1 ring-black/10 transition hover:ring-black/20"
@@ -300,14 +313,14 @@ export default function Navbar() {
                       {categories.map((c) => (
                         <Link
                           key={c.id}
-                          to={`/shop?category=${encodeURIComponent(c.id)}`}
+                          to={`/shop?category=${encodeURIComponent(c.name)}`}
                           onClick={() => {
                             setMobileOpen(false)
                             setMobileCatsOpen(false)
                           }}
                           className="block rounded-2xl px-3 py-2 text-sm text-black/70 hover:bg-white/60 hover:text-ink"
                         >
-                          {c.label}
+                          {c.name}
                         </Link>
                       ))}
                     </div>
@@ -323,6 +336,9 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                 />
               ))}
+              {user && user.role === 'admin' && (
+                <NavItem to="/admin" label="Admin Dashboard" onClick={() => setMobileOpen(false)} />
+              )}
             </nav>
 
             <div className="px-5 pb-8">

@@ -38,10 +38,8 @@ function RowLink({ to, icon: Icon, title, subtitle, onClick }) {
 
 export default function AccountDrawer({ open, onClose }) {
   const navigate = useNavigate()
-  const userEmail = useAuthStore((s) => s.userEmail)
-  const userName = useAuthStore((s) => s.usersByEmail[s.userEmail]?.name)
+  const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
-  const changePassword = useAuthStore((s) => s.changePassword)
   const clearCart = useCartStore((s) => s.clear)
   const clearWishlist = useWishlistStore((s) => s.clear)
 
@@ -54,9 +52,9 @@ export default function AccountDrawer({ open, onClose }) {
   useLockBodyScroll(open)
 
   const headerSubtitle = useMemo(() => {
-    if (!userEmail) return 'Guest'
-    return userName ? `Hi, ${userName}` : userEmail
-  }, [userEmail, userName])
+    if (!user) return 'Guest'
+    return user.name ? `Hi, ${user.name}` : user.email
+  }, [user])
 
   function goto(path) {
     onClose?.()
@@ -67,14 +65,8 @@ export default function AccountDrawer({ open, onClose }) {
     e.preventDefault()
     setPwError('')
     setPwSuccess('')
-    const res = changePassword(currentPassword, newPassword)
-    if (!res.ok) {
-      setPwError(res.error)
-      return
-    }
-    setCurrentPassword('')
-    setNewPassword('')
-    setPwSuccess('Password updated.')
+    // TODO: Implement change password API
+    setPwError('Change password not implemented yet')
   }
 
   return (
@@ -118,7 +110,7 @@ export default function AccountDrawer({ open, onClose }) {
             </div>
 
             <div className="flex-1 overflow-y-auto p-6">
-              {!userEmail ? (
+              {!user ? (
                 <div className="rounded-2xl bg-bone/60 p-6 ring-1 ring-black/10">
                   <p className="text-sm text-black/70">
                     Log in to see your orders, wishlist, and saved details.
@@ -242,7 +234,7 @@ export default function AccountDrawer({ open, onClose }) {
             </div>
 
             <div className="border-t border-black/5 p-6">
-              {userEmail ? (
+              {user ? (
                 <button
                   type="button"
                   onClick={() => {

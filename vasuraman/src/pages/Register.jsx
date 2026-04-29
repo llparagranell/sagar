@@ -10,17 +10,20 @@ export default function Register() {
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const register = useAuthStore((s) => s.register)
 
-  function onSubmit(e) {
+  async function onSubmit(e) {
     e.preventDefault()
     setError('')
     if (password !== confirm) {
       setError('Passwords do not match.')
       return
     }
-    const res = register(name, email, password)
+    setLoading(true)
+    const res = await register(name, email, password)
+    setLoading(false)
     if (!res.ok) {
       setError(res.error)
       return
@@ -49,6 +52,7 @@ export default function Register() {
               autoComplete="name"
               placeholder="Your full name"
               className="mt-2 h-11 w-full rounded-2xl bg-bone/60 px-4 text-sm outline-none ring-1 ring-black/10 focus:ring-black/20"
+              required
             />
           </label>
           <label className="block">
@@ -60,6 +64,7 @@ export default function Register() {
               autoComplete="email"
               placeholder="you@example.com"
               className="mt-2 h-11 w-full rounded-2xl bg-bone/60 px-4 text-sm outline-none ring-1 ring-black/10 focus:ring-black/20"
+              required
             />
           </label>
           <label className="block">
@@ -71,6 +76,7 @@ export default function Register() {
               autoComplete="new-password"
               placeholder="At least 6 characters"
               className="mt-2 h-11 w-full rounded-2xl bg-bone/60 px-4 text-sm outline-none ring-1 ring-black/10 focus:ring-black/20"
+              required
             />
           </label>
           <label className="block">
@@ -82,6 +88,7 @@ export default function Register() {
               autoComplete="new-password"
               placeholder="Repeat password"
               className="mt-2 h-11 w-full rounded-2xl bg-bone/60 px-4 text-sm outline-none ring-1 ring-black/10 focus:ring-black/20"
+              required
             />
           </label>
 
@@ -91,8 +98,8 @@ export default function Register() {
             </div>
           ) : null}
 
-          <Button className="w-full" type="submit">
-            Create account
+          <Button className="w-full" type="submit" disabled={loading}>
+            {loading ? 'Creating account...' : 'Create account'}
           </Button>
         </form>
 

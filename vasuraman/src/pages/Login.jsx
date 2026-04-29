@@ -8,13 +8,16 @@ export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const login = useAuthStore((s) => s.login)
 
-  function onSubmit(e) {
+  async function onSubmit(e) {
     e.preventDefault()
     setError('')
-    const res = login(email, password)
+    setLoading(true)
+    const res = await login(email, password)
+    setLoading(false)
     if (!res.ok) {
       setError(res.error)
       return
@@ -43,6 +46,7 @@ export default function Login() {
               autoComplete="email"
               placeholder="you@example.com"
               className="mt-2 h-11 w-full rounded-2xl bg-bone/60 px-4 text-sm outline-none ring-1 ring-black/10 focus:ring-black/20"
+              required
             />
           </label>
           <label className="block">
@@ -54,6 +58,7 @@ export default function Login() {
               autoComplete="current-password"
               placeholder="••••••••"
               className="mt-2 h-11 w-full rounded-2xl bg-bone/60 px-4 text-sm outline-none ring-1 ring-black/10 focus:ring-black/20"
+              required
             />
           </label>
 
@@ -63,8 +68,8 @@ export default function Login() {
             </div>
           ) : null}
 
-          <Button className="w-full" type="submit">
-            Log in
+          <Button className="w-full" type="submit" disabled={loading}>
+            {loading ? 'Logging in...' : 'Log in'}
           </Button>
         </form>
 
